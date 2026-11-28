@@ -5,39 +5,56 @@
 #include "utils.h"
 const float x{};
 const float y{};
-const float d{}; // Y-axis Y rotation pivot point offset
 const float z{};
-const float b{}; // Y-axis Z rotation pivot point offset
-const float L2{};
-const float L3{};
-const float L4{};
-const float s{};
-const float L5{};
-const float Sx{};
-const float Sz{};
-const float L7{};
-const float L6{};
+const float d{34.0f}; // Y-axis Y rotation pivot point offset
+const float b{10.f}; // Y-axis Z rotation pivot point offset
+const float L2{100.0f};
+const float L3{130.0f};
+const float L4{30.0f};
+const float s{2.0f * asin(L8 / (2.0f * L4))};
+const float L5{30.0f};
+const float Sx{22.0f};
+const float Sz{20.3f};
+const float L7{40.0f};
+const float L6{27.1f};
+const float L8{14.3f};
+const float D_limit{160.0f};
 
-// Y Rotation Servo
-float a{atan2f((y + d), (z + b))};
-float h{sqrtf((y * y) + (z * z))};
-float O3 = a;
+ServoData servos{0.0f, 0.0f, 0.0f};
 
-// X, Z Rotation Servo1
-float g{atan2f(h,x)};
-float D{sqrtf((x*x) + (h*h))};
-float i{arccosf(L2, D, (L3 -L4))};
-float O1 = g + i;
+bool IKcalculation(float x, float z, float y){
+    
+    // Y Rotation Servo
+    float a{atan2f((y + d), (z + b))};
+    float h{sqrtf((y * y) + (z * z))};
+    float O3 = a;
 
-//X, Z Rotation Servo2
-float beta{arccosf(L2, (L3 -L4), D)};
-float p{360 - radToDeg(beta + s + O1)};
-float Kx{ L5 * cosf(p)};
-float Kz{ L5 * sinf(p)};
-float E{sqrtf(sqrf(Kx - Sx) + (Kz - Sz))};
-float l{atan2f((Kz - Sz), (Kx - Sx))};
-float n{arccosf(L7, E, L6)};
-float O2 = l + n;// new Z height for other calculations
+    // X, Z Rotation Servo1
+    float D{sqrtf((x*x) + (h*h))};
+    if (D > D_limit) return false;
+    float g{atan2f(h,x)};
+    float i{arccosf(L2, D, (L3 -L4))};
+    float O1 = g + i;
+
+    //X, Z Rotation Servo2
+    float beta{arccosf(L2, (L3 -L4), D)};
+    float p{360 - radToDeg(beta + s + O1)};
+    float Kx{ L5 * cosf(p)};
+    float Kz{ L5 * sinf(p)};
+    float E{sqrtf(sqrf(Kx - Sx) + (Kz - Sz))};
+    float l{atan2f((Kz - Sz), (Kx - Sx))};
+    float n{arccosf(L7, E, L6)};
+    float O2 = l + n;
+
+    if (  std::isnan(radToDeg(O1)) || std::isnan((radToDeg(O2))) || std::isnan(radToDeg(O3)) ) return false;
+
+    servos.servo1 = radToDeg(O1);
+    servos.servo2 = radToDeg(O2);
+    servos.servo3 = radToDeg(O3);
+
+    return true;
+
+}
 
 
 
