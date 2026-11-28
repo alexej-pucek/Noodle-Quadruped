@@ -3,9 +3,7 @@
 #define _USE_MATH_DEFINES
 #include "ik.h"
 #include "utils.h"
-const float x{};
-const float y{};
-const float z{};
+
 const float d{34.0f}; // Y-axis Y rotation pivot point offset
 const float b{10.f}; // Y-axis Z rotation pivot point offset
 const float L2{100.0f};
