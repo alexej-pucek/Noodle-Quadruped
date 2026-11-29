@@ -5,6 +5,6 @@ struct ServoData{
     float servo3;
 };
 
-bool solveIK(float x, float z, float yz);
+bool IKcalculation(float x, float z, float y);
 
 extern ServoData servos;

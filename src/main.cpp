@@ -70,7 +70,7 @@ void loop() {
 		float tB{t * 2.0f};
 		SwX = bezierCurve(tB, P0x, P1x, P2x, P3x);
 		SwZ = bezierCurve(tB, P0z, P1z, P2z, P3z);
-		swing = {solveIK(SwX,SwZ, y)};
+		swing = {IKcalculation(SwX,SwZ, y)};
 		if(swing == false){
 			Serial.println("FALSEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE");
 			Serial.print("Swing: ");
@@ -150,7 +150,7 @@ void loop() {
 		float tI{(t - 0.5f) * 2.0f};
 		StX = linearInterpolation(tI,P3x, P0x);
 		StZ = P0z;
-		stance = {solveIK(StX, StZ, y)};
+		stance = {IKcalculation(StX, StZ, y)};
 		if(stance == false){
 			Serial.println("FALSEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE");
 			Serial.print("Stance: ");

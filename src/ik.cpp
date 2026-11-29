@@ -4,82 +4,55 @@
 #include "ik.h"
 #include "utils.h"
 
-// Parallelogram Linkage Leg Parameters
-
-const float Dy{34.7f};
-const float R1{ 40.0f };
-const float R2{ 27.0f };
-const float R5{ 30.0f };
-const float L1{ 100.0f };
-const float L2{ 100.0f };
-const float L3{ 135.0f };
-const float Sx{ 22.0f };
-const float Sz{ 20.3f };
-const float Tr{ asin( (13.0f / 2.0f) / 30.0f) };
+const float d{34.0f}; // Y-axis Y rotation pivot point offset
+const float b{10.f}; // Y-axis Z rotation pivot point offset
+const float L2{100.0f};
+const float L3{130.0f};
+const float L4{30.0f};
+const float s{2.0f * asin(L8 / (2.0f * L4))};
+const float L5{30.0f};
+const float Sx{22.0f};
+const float Sz{20.3f};
+const float L7{40.0f};
+const float L6{27.1f};
+const float L8{14.3f};
+const float D_limit{160.0f};
 
 ServoData servos{0.0f, 0.0f, 0.0f};
 
-bool solveIK(float x, float z, float yz)
-{
-	// Y-axis movement
-	/*float z1{ sqrtf((yz * yz) + (z * z)) };
-	float kl{ atanf(yz / z) };
-	float k{ radToDeg(kl) + 90.0f }; // Y Servo Angle in Degrees*/
-	
-	// Servo1(Bottom X,Z-axis) Movement
-	float D{ sqrtf((x * x) + (z * z)) };
-	
-	if (D > 150.0f){
-		return false; // Leg Reach Checke
-	}
+bool IKcalculation(float x, float z, float y){
+    
+    // Y Rotation Servo
+    float a{atan2f((y + d), (z + b))};
+    float h{sqrtf((y * y) + (z * z))};
+    float O3 = a;
 
-	float a{ acosf(((L2 * L2) + ((L3 - 30.0f) * (L3 - 30.0f)) - (D * D)) / (2.0f * L2 * (L3 - 30.0f))) };
-	
-	float b{ atan2f(z,x) };
-	
-	float y{ acosf(((D * D) + (L2 * L2) - ((L3 - 30.0f) * (L3 - 30.0f))) / (2.0f * D * L2)) };
-	
-	float g{ b + y }; // Servo1 (Bottom) Angle in Radians	
+    // X, Z Rotation Servo1
+    float D{sqrtf((x*x) + (h*h))};
+    if (D > D_limit) return false;
+    float g{atan2f(h,x)};
+    float i{arccosf(L2, D, (L3 -L4))};
+    float O1 = g + i;
 
-	// Servo2 (Top X,Z-axis) Movement
-	float Kx{ L2 * cosf(g) };
-	
-	float Kz{ L2 * sinf(g) };
-	
-	float n{ a + Tr };
-	
-	float Tx{ R5 * cosf(n) };
-	
-	float Tz{ R5 * sinf(n) };
-	
-	float B{ sqrtf(((Tx - Sx) * (Tx - Sx)) + ((Tz - Sz) * (Tz - Sz))) };
-	
-	float o{ acosf(((R1 * R1) + (B * B) - (R2 * R2)) / (2 * R1 * B)) };
-	
-	float f{ atan2f(Tx, Tz) };
-	
-	float q{ f + o }; // Servo2 (Top) Angle in Radians
-	
-	
-	if (radToDeg(g) - 90.0f < -90.0f || radToDeg(g) - 90.0f > 90.0f || radToDeg(q) < -90.0f || radToDeg(q) > 90.0f){
-		return false;
-	}
+    //X, Z Rotation Servo2
+    float beta{arccosf(L2, (L3 -L4), D)};
+    float p{360 - radToDeg(beta + s + O1)};
+    float Kx{ L5 * cosf(p)};
+    float Kz{ L5 * sinf(p)};
+    float E{sqrtf(sqrf(Kx - Sx) + (Kz - Sz))};
+    float l{atan2f((Kz - Sz), (Kx - Sx))};
+    float n{arccosf(L7, E, L6)};
+    float O2 = l + n;
 
-	if (std::isnan(g) || std::isnan(q))/* || std::isnan(k) )*/{
-		Serial.println("Error at calculating IK, value NaN appeared.");
-		return false;
-	}
+    if (  std::isnan(radToDeg(O1)) || std::isnan((radToDeg(O2))) || std::isnan(radToDeg(O3)) ) return false;
 
-	if (radToDeg(g) - 90.0f - radToDeg(q) >= 60.0f){
-		return false;
-	}
-	
-	servos.servo1 = radToDeg(g) -90.0f;
-	servos.servo2 = radToDeg(q);
-	//servos.servo3 = k;
+    servos.servo1 = radToDeg(O1);
+    servos.servo2 = radToDeg(O2);
+    servos.servo3 = radToDeg(O3);
 
-	return true;
+    return true;
+
 }
 
-// Servo 1 returns angle from z axis
-// Servo 2 returns angle from z axis
+
+
