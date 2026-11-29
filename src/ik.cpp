@@ -17,6 +17,7 @@ const float Sz{20.3f};
 const float L7{40.0f};
 const float L6{27.1f};
 const float D_limit{160.0f};
+const float O2_limit{70.0f};
 
 ServoData servos{0.0f, 0.0f, 0.0f};
 
@@ -37,14 +38,15 @@ bool IKcalculation(float x, float z, float y){
     //X, Z Rotation Servo2
     float beta{arccosf(L2, (L3 -L4), D)};
     float p{360 - radToDeg(beta + s + O1)};
-    float Kx{ L5 * cosf(p)};
-    float Kz{ L5 * sinf(p)};
-    float E{sqrtf(sqrf(Kx - Sx) + (Kz - Sz))};
+    float Kx{ L5 * cosf(degToRad(p))};
+    float Kz{ L5 * sinf(degToRad(p))};
+    float E{sqrtf(sqrf(Kx - Sx) + sqrf(Kz - Sz))};
     float l{atan2f((Kz - Sz), (Kx - Sx))};
     float n{arccosf(L7, E, L6)};
     float O2 = l + n;
 
     if (  std::isnan(radToDeg(O1)) || std::isnan((radToDeg(O2))) || std::isnan(radToDeg(O3)) ) return false;
+	if (radToDeg(-O2) < O2_limit) return false;
 
     servos.servo1 = radToDeg(O1);
     servos.servo2 = radToDeg(-O2);

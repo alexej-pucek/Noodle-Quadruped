@@ -9,9 +9,12 @@ Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver(0x40);
 
 float pi{M_PI};
 
-float radToDeg(float rad)
-{
+float radToDeg(float rad){
 	return 180 / pi * rad;
+}
+
+float degToRad(float deg){
+    return deg * pi / 180;
 }
 
 float readFloat() {
