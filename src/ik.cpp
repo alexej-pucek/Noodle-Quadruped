@@ -9,13 +9,13 @@ const float b{10.f}; // Y-axis Z rotation pivot point offset
 const float L2{100.0f};
 const float L3{130.0f};
 const float L4{30.0f};
+const float L8{14.3f};
 const float s{2.0f * asin(L8 / (2.0f * L4))};
 const float L5{30.0f};
 const float Sx{22.0f};
 const float Sz{20.3f};
 const float L7{40.0f};
 const float L6{27.1f};
-const float L8{14.3f};
 const float D_limit{160.0f};
 
 ServoData servos{0.0f, 0.0f, 0.0f};
@@ -47,7 +47,7 @@ bool IKcalculation(float x, float z, float y){
     if (  std::isnan(radToDeg(O1)) || std::isnan((radToDeg(O2))) || std::isnan(radToDeg(O3)) ) return false;
 
     servos.servo1 = radToDeg(O1);
-    servos.servo2 = radToDeg(O2);
+    servos.servo2 = radToDeg(-O2);
     servos.servo3 = radToDeg(O3);
 
     return true;
