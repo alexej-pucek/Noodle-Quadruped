@@ -10,7 +10,7 @@ const float L2{100.0f};
 const float L3{130.0f};
 const float L4{30.0f};
 const float L8{14.3f};
-const float s{2.0f * asin(L8 / (2.0f * L4))};
+const float s{2.0f * asinf(L8 / (2.0f * L4))};
 const float L5{30.0f};
 const float Sx{22.0f};
 const float Sz{20.3f};
