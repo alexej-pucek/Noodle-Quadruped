@@ -18,10 +18,10 @@ float P0x{60}; // Step P0 Swing, Stance X-axis
 float P1x{15}; // Step P1 Swing X-axis
 float P2x{-5}; // Step P2 Swing X-axis
 float P3x{-50}; // Step P3 Swing, Stance X-axis
-float P0z{130}; // Step P0 Swing Z-axis
+float P0z{150}; // Step P0 Swing Z-axis
 float P1z{110}; // Step P1 Swing Z-axis
 float P2z{110}; // Step P2 Swing Z-axis
-float P3z{130}; // Step P3 Swing Z-axis
+float P3z{150}; // Step P3 Swing Z-axis
 float SwX{};
 float StX{};
 float SwZ{};
@@ -86,8 +86,8 @@ void loop() {
 			Serial.print("   ");
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
-			Serial.println( 180.0f - servos.servo1);
-			setServoAngle(0, 1800.0f - servos.servo1);
+			Serial.println( 160.0f - servos.servo1);
+			setServoAngle(0, 160.0f - servos.servo1);
 			Serial.print("Swing Servo2: ");
 			Serial.println(150.0f - servos.servo2);
 			setServoAngle(1,150.0f - servos.servo2);
@@ -166,8 +166,8 @@ void loop() {
 			Serial.print("   ");
 			Serial.println(StZ);
 			Serial.print("Stance Servo1: ");
-			Serial.println(180.0f - servos.servo1);
-			setServoAngle(0, 180.0f - servos.servo1);
+			Serial.println(160.0f - servos.servo1);
+			setServoAngle(0, 160.0f - servos.servo1);
 			Serial.print("Stance Servo2: ");
 			Serial.println(150.0f - servos.servo2);
 			setServoAngle(1,150.0f - servos.servo2);
