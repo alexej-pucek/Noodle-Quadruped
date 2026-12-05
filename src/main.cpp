@@ -103,14 +103,14 @@ void loop() {
 			Serial.print("   ");
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
-			Serial.println( 200.0f - servos.servo1);
-			setServoAngle(3, 200.0f - servos.servo1);
+			Serial.println(servos.servo1);
+			setServoAngle(3, servos.servo1);
 			Serial.print("Swing Servo2: ");
-			Serial.println( 90.0f - servos.servo2);
-			setServoAngle(4, 90.0f - servos.servo2);
+			Serial.println(servos.servo2);
+			setServoAngle(4, servos.servo2);
 			Serial.print("Swing Servo3: ");
-			Serial.println(servos.servo3);
-			setServoAngle(5,servos.servo3);
+			Serial.println( 80.0f + servos.servo3);
+			setServoAngle(5,80.0f + servos.servo3);
 
 			// Back Right Leg
 			Serial.println("Back Right Leg:");
@@ -123,7 +123,7 @@ void loop() {
 			setServoAngle(6, 129.0f - servos.servo1);
 			Serial.print("Swing Servo2: ");
 			Serial.println(servos.servo2 + 80.0f);
-			setServoAngle(7,servos.servo2 + 80);
+			setServoAngle(7,servos.servo2 + 80.0f);
 			Serial.print("Swing Servo3: ");
 			Serial.println( 100.0f + servos.servo3);
 			setServoAngle(8,100.0f + servos.servo3);
@@ -135,14 +135,14 @@ void loop() {
 			Serial.print("   ");
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
-			Serial.println( 80.0f - servos.servo1);
-			setServoAngle(9, 80.0f - servos.servo1);
+			Serial.println(15.0f + servos.servo1);
+			setServoAngle(9, 15.0f + servos.servo1);
 			Serial.print("Swing Servo2: ");
-			Serial.println(servos.servo2 + 90.0f);
-			setServoAngle(10,servos.servo2 + 90);
+			Serial.println(servos.servo2 + 30.0f);
+			setServoAngle(10,servos.servo2 + 30.0f);
 			Serial.print("Swing Servo3: ");
-			Serial.println(servos.servo3);
-			setServoAngle(11,servos.servo3);
+			Serial.println(70.0f + servos.servo3);
+			setServoAngle(11,70.0f + servos.servo3);
 
 
 
