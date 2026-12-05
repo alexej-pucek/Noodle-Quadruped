@@ -16,7 +16,7 @@ const float Sx{22.0f};
 const float Sz{20.3f};
 const float L7{40.0f};
 const float L6{27.1f};
-const float D_limit{160.0f};
+const float D_limit{170.0f};
 const float O2_limit{70.0f};
 
 ServoData servos{0.0f, 0.0f, 0.0f};
