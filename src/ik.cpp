@@ -5,7 +5,7 @@
 #include "utils.h"
 
 const float d{34.0f}; // Y-axis Y rotation pivot point offset
-const float b{10.f}; // Y-axis Z rotation pivot point offset
+const float b{10.0f}; // Y-axis Z rotation pivot point offset
 const float L2{100.0f};
 const float L3{130.0f};
 const float L4{30.0f};
@@ -24,10 +24,9 @@ ServoData servos{0.0f, 0.0f, 0.0f};
 bool IKcalculation(float x, float z, float y){
     
     // Y Rotation Servo
-    /*float a{atan2f((y + d), (z + b))};
+    float a{atan2f((y + d), (z + b))};
     float h{sqrtf((y * y) + (z * z))};
-    float O3 = a;*/
-	float h{z};
+    float O3 = a;
 
     // X, Z Rotation Servo1
     float D{sqrtf((x*x) + (h*h))};
@@ -44,14 +43,14 @@ bool IKcalculation(float x, float z, float y){
     float E{sqrtf(sqrf(Kx - Sx) + sqrf(Kz - Sz))};
     float l{atan2f((Kz - Sz), std::abs(Kx - Sx))};
     float n{arccosf(L7, E, L6)};
-    float O2 = l + n; //changed from l + n
+    float O2 = l + n; 
 
-    if (  std::isnan(radToDeg(O1)) || std::isnan(radToDeg(O2)) /*std::isnan(radToDeg(O3))*/ ) return false;
-	// if (radToDeg(O2) < O2_limit) return false;
+    if (  std::isnan(radToDeg(O1)) || std::isnan(radToDeg(O2)) || std::isnan(radToDeg(O3)) ) return false;
+	if (radToDeg(O2) < O2_limit) return false;
 
     servos.servo1 = radToDeg(O1);
     servos.servo2 = radToDeg(O2);
-    servos.servo3 = 0.0f; //radToDeg(O3);
+    servos.servo3 = radToDeg(O3); //radToDeg(O3);
 
     return true;
 
