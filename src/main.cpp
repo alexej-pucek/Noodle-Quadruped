@@ -10,10 +10,6 @@
 
 unsigned long stepTime{1000}; //step length in milliseconds
 float t{stepLength(stepTime)};
-/*float x{};
-float yz{};
-float z{};*/
-float y{0};
 float P0x{50}; // Step P0 Swing, Stance X-axis
 float P1x{15}; // Step P1 Swing X-axis
 float P2x{-5}; // Step P2 Swing X-axis
@@ -26,6 +22,8 @@ float SwX{};
 float StX{};
 float SwZ{};
 float StZ{};
+float SwY{0.0f};
+float StY{0.0f};
 
 
 void setup() {
@@ -42,27 +40,8 @@ void setup() {
 }
 
 void loop() {
+	
 	lidarloop();
-  
-	/*Serial.println("X:");
-	x = readFloat();
-	Serial.println("Y: ");
-	yz = readFloat();
-	Serial.println("Z: ");
-	z = readFloat();
-		
-	if (solveIK(x,z,yz)){
-		Serial.print( "Servo1: ");
-		Serial.println( servos.servo1);
-		Serial.print( "Servo2: ");
-		Serial.println( servos.servo2);
-		Serial.print( "Servo3: ");
-		Serial.println( servos.servo3);
-	}
-		
-	else{
-		Serial.println("Unable to calculate, try different.\n");
-	}*/
 	
 	t = stepLength(stepTime);
 	if(t < 0.5f){
@@ -70,7 +49,7 @@ void loop() {
 		float tB{t * 2.0f};
 		SwX = bezierCurve(tB, P0x, P1x, P2x, P3x);
 		SwZ = bezierCurve(tB, P0z, P1z, P2z, P3z);
-		swing = {IKcalculation(SwX,SwZ, y)};
+		swing = {IKcalculation(SwX,SwZ, SwY)};
 		if(swing == false){
 			Serial.println("FALSEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE");
 			Serial.print("Swing: ");
@@ -154,7 +133,7 @@ void loop() {
 		float tI{(t - 0.5f) * 2.0f};
 		StX = linearInterpolation(tI,P3x, P0x);
 		StZ = P0z;
-		stance = {IKcalculation(StX, StZ, y)};
+		stance = {IKcalculation(StX, StZ, StY)};
 		if(stance == false){
 			Serial.println("FALSEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE");
 			Serial.print("Stance: ");
