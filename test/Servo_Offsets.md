@@ -1,6 +1,5 @@
+
 **Right Front Leg**
-
-
 
 | Servo 1 | Servo 2 | Servo 3 |
 | :---: | :---: | :---: |
@@ -10,9 +9,8 @@
 
 Servo 3: Leg points outside at 0°.
 
+
 **Right Back Leg**
-
-
 
 | Servo 1 | Servo 2 | Servo 3 |
 | :---: | :---: | :---: |
@@ -22,9 +20,8 @@ Servo 3: Leg points outside at 0°.
 
 Servo 3: Leg points outside at 180°.
 
-**Left Front Leg**
 
-//Not Done
+**Left Front Leg**
 
 | Servo 1 | Servo 2 | Servo 3 |
 | :---: | :---: | :---: |
@@ -34,9 +31,8 @@ Servo 3: Leg points outside at 180°.
 
 Servo 3: Leg points outside at 180°.
 
-**Left Back Leg**
 
-//Not Done
+**Left Back Leg**
 
 | Servo 1 | Servo 2 | Servo 3 |
 | :---: | :---: | :---: |
