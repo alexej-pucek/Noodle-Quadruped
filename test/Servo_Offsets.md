@@ -28,11 +28,11 @@ Servo 3: Leg points outside at 180°.
 
 | Servo 1 | Servo 2 | Servo 3 |
 | :---: | :---: | :---: |
-| 70° | 150° | 90° |
-| ↓ | ← | - |
-| 0° - 180° | 150° - 0° | 0° - 180° |
+| 90° | 0° | 80° |
+| ↓ | → | - |
+| 0° - 180° | 150° - 0° | 180° - 0° |
 
-Servo 3: Leg points outside at 0°.
+Servo 3: Leg points outside at 180°.
 
 **Left Back Leg**
 
@@ -40,8 +40,8 @@ Servo 3: Leg points outside at 0°.
 
 | Servo 1 | Servo 2 | Servo 3 |
 | :---: | :---: | :---: |
-| 70° | 150° | 90° |
-| ↓ | ← | - |
-| 0° - 180° | 150° - 0° | 0° - 180° |
+| 105° | 30° | 70° |
+| ↓ | → | - |
+| 0° - 180° | 180° - 0° | 0° - 180° |
 
 Servo 3: Leg points outside at 0°.
