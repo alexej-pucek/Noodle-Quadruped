@@ -24,11 +24,12 @@ ServoData servos{0.0f, 0.0f, 0.0f};
 bool IKcalculation(float x, float z, float y){
     
     // Y Rotation Servo
-    float a{atan2f((y + d), (z + b))};
+    /*float a{atan2f((y + d), (z + b))};
     float h{sqrtf((y * y) + (z * z))};
-    float O3 = a;
+    float O3 = a;*/
 
     // X, Z Rotation Servo1
+    float h = z;
     float D{sqrtf((x*x) + (h*h))};
     if (D > D_limit) return false;
     float g{atan2f(h,x)};
@@ -45,12 +46,12 @@ bool IKcalculation(float x, float z, float y){
     float n{arccosf(L7, E, L6)};
     float O2 = l + n; 
 
-    if (  std::isnan(radToDeg(O1)) || std::isnan(radToDeg(O2)) || std::isnan(radToDeg(O3)) ) return false;
-	if (radToDeg(O2) < O2_limit) return false;
+    if (  std::isnan(radToDeg(O1)) || std::isnan(radToDeg(O2)) /*|| std::isnan(radToDeg(O3))*/ ) return false;
+	//if (radToDeg(O2) < O2_limit) return false;
 
     servos.servo1 = radToDeg(O1);
     servos.servo2 = radToDeg(O2);
-    servos.servo3 = radToDeg(O3); //radToDeg(O3);
+    servos.servo3 = 0.0f;//radToDeg(O3);
 
     return true;
 

@@ -10,14 +10,14 @@
 
 unsigned long stepTime{1000}; //step length in milliseconds
 float t{stepLength(stepTime)};
-float P0x{50}; // Step P0 Swing, Stance X-axis
-float P1x{15}; // Step P1 Swing X-axis
-float P2x{-5}; // Step P2 Swing X-axis
-float P3x{-40}; // Step P3 Swing, Stance X-axis
-float P0z{160}; // Step P0 Swing Z-axis
-float P1z{110}; // Step P1 Swing Z-axis
-float P2z{110}; // Step P2 Swing Z-axis
-float P3z{160}; // Step P3 Swing Z-axis
+float P0x{50.0f}; // Step P0 Swing, Stance X-axis
+float P1x{80.0f}; // Step P1 Swing X-axis
+float P2x{-70.0f}; // Step P2 Swing X-axis
+float P3x{-40.0f}; // Step P3 Swing, Stance X-axis
+float P0z{160.0f}; // Step P0 Swing Z-axis
+float P1z{93.33f}; // Step P1 Swing Z-axis
+float P2z{93.33f}; // Step P2 Swing Z-axis
+float P3z{160.0f}; // Step P3 Swing Z-axis
 float SwX{};
 float StX{};
 float SwZ{};
@@ -66,13 +66,19 @@ void loop() {
 			Serial.print("   ");
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
-			Serial.println( 160.0f - servos.servo1);
+			Serial.print( 160.0f - servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(0, 160.0f - servos.servo1);
 			Serial.print("Swing Servo2: ");
 			Serial.println(150.0f - servos.servo2);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo2);
 			setServoAngle(1,150.0f - servos.servo2);
 			Serial.print("Swing Servo3: ");
 			Serial.println(90.0f + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(2,90.0f + servos.servo3);
 			
 			// Front Left Leg
@@ -83,12 +89,18 @@ void loop() {
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
 			Serial.println(servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(3, servos.servo1);
 			Serial.print("Swing Servo2: ");
+			Serial.println(servos.servo2);
+			Serial.print(" RealAngle  IK angle: ");
 			Serial.println(servos.servo2);
 			setServoAngle(4, servos.servo2);
 			Serial.print("Swing Servo3: ");
 			Serial.println( 80.0f + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(5,80.0f + servos.servo3);
 
 			// Back Right Leg
@@ -99,12 +111,18 @@ void loop() {
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
 			Serial.println( 129.0f - servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(6, 129.0f - servos.servo1);
 			Serial.print("Swing Servo2: ");
 			Serial.println(servos.servo2 + 80.0f);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo2);
 			setServoAngle(7,servos.servo2 + 80.0f);
 			Serial.print("Swing Servo3: ");
 			Serial.println( 100.0f + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(8,100.0f + servos.servo3);
 
 			// Back Left Leg
@@ -115,12 +133,18 @@ void loop() {
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
 			Serial.println(15.0f + servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(9, 15.0f + servos.servo1);
 			Serial.print("Swing Servo2: ");
 			Serial.println(servos.servo2 + 30.0f);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo2);
 			setServoAngle(10,servos.servo2 + 30.0f);
 			Serial.print("Swing Servo3: ");
 			Serial.println(70.0f + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(11,70.0f + servos.servo3);
 
 
@@ -151,12 +175,18 @@ void loop() {
 			Serial.println(StZ);
 			Serial.print("Stance Servo1: ");
 			Serial.println(160.0f - servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(0, 160.0f - servos.servo1);
 			Serial.print("Stance Servo2: ");
 			Serial.println(150.0f - servos.servo2);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo2);
 			setServoAngle(1,150.0f - servos.servo2);
 			Serial.print("Stance Servo3: ");
 			Serial.println(90.0f + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(2,90.0f + servos.servo3);
 
 			// Front Left Leg
@@ -167,12 +197,18 @@ void loop() {
 			Serial.println(StZ);
 			Serial.print("Stance Servo1: ");
 			Serial.println(servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(3, servos.servo1);
 			Serial.print("Stance Servo2: ");
+			Serial.println(servos.servo2);
+			Serial.print(" RealAngle  IK angle: ");
 			Serial.println(servos.servo2);
 			setServoAngle(4, servos.servo2);
 			Serial.print("Stance Servo3: ");
 			Serial.println(80.0f + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(5,80.0f + servos.servo3);
 
 			// Back Right Leg
@@ -183,12 +219,18 @@ void loop() {
 			Serial.println(StZ);
 			Serial.print("Stance Servo1: ");
 			Serial.println(129.0f - servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(6, 129.0f - servos.servo1);
 			Serial.print("Stance Servo2: ");
 			Serial.println(80.0f + servos.servo2);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo2);
 			setServoAngle(7, 80.0f + servos.servo2);
 			Serial.print("Stance Servo3: ");
 			Serial.println(100.0 + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(8,100.0 + servos.servo3);
 
 			// Back Left Leg
@@ -199,12 +241,18 @@ void loop() {
 			Serial.println(StZ);
 			Serial.print("Stance Servo1: ");
 			Serial.println(15.0f + servos.servo1);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo1);
 			setServoAngle(9, 15.0f +  servos.servo1);
 			Serial.print("Stance Servo2: ");
 			Serial.println( 30.0f + servos.servo2);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo2);
 			setServoAngle(10, 30.0f + servos.servo2);
 			Serial.print("Stance Servo3: ");
 			Serial.println(70.0f + servos.servo3);
+			Serial.print(" RealAngle  IK angle: ");
+			Serial.println(servos.servo3);
 			setServoAngle(11,70.0f + servos.servo3);
 		}
 	}
