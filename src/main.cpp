@@ -37,6 +37,35 @@ void setup() {
   pwm.setOscillatorFrequency(27000000);
   pwm.setPWMFreq(SERVO_FREQUENCY);
   delay(10);
+  for (int i{0}; i < 16; i++){
+	pwm.setPWM(i, 0, 0);
+  }
+  delay(500);
+  if (IKcalculation(0.0f, P0z, 0.0f)){
+	float startAngles[12] = {
+		// Front Right (0, 1, 2)
+      160.0f - servos.servo1,
+      150.0f - servos.servo2,
+      90.0f  + servos.servo3,
+      // Front Left (3, 4, 5)
+      servos.servo1,
+      servos.servo2,
+      80.0f  + servos.servo3,
+      // Back Right (6, 7, 8)
+      129.0f - servos.servo1,
+      80.0f  + servos.servo2,
+      100.0f + servos.servo3,
+      // Back Left (9, 10, 11)
+      15.0f  + servos.servo1,
+      30.0f  + servos.servo2,
+      70.0f  + servos.servo3
+	};
+
+	for (int i{0}; i < 12; i++){
+		setServoAngle(i, startAngles[i]);
+		delay(200);
+	}
+  }
 }
 
 void loop() {
@@ -51,7 +80,7 @@ void loop() {
 		SwZ = bezierCurve(tB, P0z, P1z, P2z, P3z);
 		swing = {IKcalculation(SwX,SwZ, SwY)};
 		if(swing == false){
-			Serial.println("FALSEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE");
+			Serial.println("IK Error, O2 Limit reached, or D is too long.");
 			Serial.print("Swing: ");
 			Serial.print(SwX);
 			Serial.print("   ");
@@ -66,7 +95,7 @@ void loop() {
 			Serial.print("   ");
 			Serial.println(SwZ);
 			Serial.print("Swing Servo1: ");
-			Serial.print( 160.0f - servos.servo1);
+			Serial.println( 160.0f - servos.servo1);
 			Serial.print(" RealAngle  IK angle: ");
 			Serial.println(servos.servo1);
 			setServoAngle(0, 160.0f - servos.servo1);

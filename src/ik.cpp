@@ -47,7 +47,7 @@ bool IKcalculation(float x, float z, float y){
     float O2 = l + n; 
 
     if (  std::isnan(radToDeg(O1)) || std::isnan(radToDeg(O2)) /*|| std::isnan(radToDeg(O3))*/ ) return false;
-	//if (radToDeg(O2) < O2_limit) return false;
+	if (radToDeg(O2) > O2_limit) return false;
 
     servos.servo1 = radToDeg(O1);
     servos.servo2 = radToDeg(O2);
