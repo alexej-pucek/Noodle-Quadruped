@@ -73,7 +73,16 @@ void loop() {
 	lidarloop();
 	
 	t = stepLength(stepTime);
-	if(t < 0.5f){
+	float diagA = phaseOffset(t, 0.0f); // Front Right + Back Left
+  	float diagB = phaseOffset(t, 0.5f); // Front Left + Back Right
+
+  	moveFrontRight(diagA);
+  	moveBackLeft(diagA);
+
+  	moveFrontLeft(diagB);
+  	moveBackRight(diagB);
+	
+	/*if(t < 0.5f){
 		Serial.println("Swing");
 		float tB{t * 2.0f};
 		SwX = bezierCurve(tB, P0x, P1x, P2x, P3x);
@@ -188,7 +197,7 @@ void loop() {
 		StZ = P0z;
 		stance = {IKcalculation(StX, StZ, StY)};
 		if(stance == false){
-			Serial.println("FALSEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE");
+			Serial.println("IK Error, O2 Limit reached, or D is too long.");
 			Serial.print("Stance: ");
 			Serial.print(StX);
 			Serial.print("   ");
@@ -284,5 +293,5 @@ void loop() {
 			Serial.println(servos.servo3);
 			setServoAngle(11,70.0f + servos.servo3);
 		}
-	}
+	}*/
 }

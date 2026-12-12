@@ -53,3 +53,4 @@ float arccosf(float adj1, float adj2, float hyp){
 float sqrf(float a){
     return (a * a);
 }
+
