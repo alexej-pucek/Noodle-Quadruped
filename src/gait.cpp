@@ -70,6 +70,7 @@ void applyLegServos(uint8_t ch1, uint8_t ch2, uint8_t ch3, float a1, float a2, f
 }
 
 void moveFrontRight(float legPhase) {
+    Serial.println("Front Right Leg: ");
     if (!updateStep(legPhase)) return;
     applyLegServos(
         0, 1, 2,
@@ -80,6 +81,7 @@ void moveFrontRight(float legPhase) {
 }
 
 void moveFrontLeft(float legPhase) {
+    Serial.println("Front Left Leg: ");
     if (!updateStep(legPhase)) return;
     applyLegServos(
         3, 4, 5,
@@ -90,6 +92,7 @@ void moveFrontLeft(float legPhase) {
 }
 
 void moveBackRight(float legPhase) {
+    Serial.println("Back Right Leg: ");
     if (!updateStep(legPhase)) return;
     applyLegServos(
         6, 7, 8,
@@ -100,6 +103,7 @@ void moveBackRight(float legPhase) {
 }
 
 void moveBackLeft(float legPhase) {
+    Serial.println("Back Left Leg: ");
     if (!updateStep(legPhase)) return;
     applyLegServos(
         9, 10, 11,
