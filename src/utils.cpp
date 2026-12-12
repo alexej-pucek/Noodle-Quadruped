@@ -4,6 +4,7 @@
 #include <cmath>
 #define _USE_MATH_DEFINES
 #include "utils.h"
+#include "colors.h"
 
 Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver(0x40);
 
@@ -55,8 +56,8 @@ float sqrf(float a){
 }
 
 void debugOutput(uint8_t phase, float x, float z, float y){
-    if(phase == 1.0f) Serial.println("Phase: Swing");
-    if(phase == 2.0f) Serial.println("Phase: Stance");
+    if(phase == 1.0f) Serial.println(ANSI_BLUE "Phase: Swing" ANSI_RESET);
+    if(phase == 2.0f) Serial.println(ANSI_BLUE "Phase: Stance" ANSI_RESET);
     Serial.print("X: ");
     Serial.print(x);
     Serial.print("   Z: ");

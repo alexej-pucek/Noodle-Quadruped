@@ -7,6 +7,7 @@
 #include "utils.h"
 #include "lidar.h"
 #include "gait.h"
+#include "colors.h"
 
 unsigned long stepTime{1000}; //step length in milliseconds
 float t{stepLength(stepTime)};

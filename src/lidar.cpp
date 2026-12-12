@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <HardwareSerial.h>
 #include "lidar.h"
+#include "colors.h"
 
 HardwareSerial LIDAR(2);
 
