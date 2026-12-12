@@ -19,3 +19,4 @@ float readFloat();
 float clamp(float val);
 float arccosf(float adj1, float adj2, float hyp);
 float sqrf(float a);
+void debugOutput(uint8_t phase, float x, float z, float y);

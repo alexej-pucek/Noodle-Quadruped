@@ -28,7 +28,6 @@ float StY{0.0f};
 
 void setup() {
   Serial.begin(115200);
-	// Serial1.begin(115200, SERIAL_8N1, 5,4);
   delay(1000);
   Serial.println("ESP32 Connected");
   // lidarsetup();
@@ -81,7 +80,7 @@ void loop() {
 
   	moveFrontLeft(diagB);
   	moveBackRight(diagB);
-	
+
 	/*if(t < 0.5f){
 		Serial.println("Swing");
 		float tB{t * 2.0f};

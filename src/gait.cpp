@@ -33,7 +33,7 @@ bool updateStep(float legPhase){
     float x{};
     float z{};
     float y{};
-    float phase{};
+    uint8_t phase{};
 
     if(legPhase < 0.5f){
         float tB = legPhase * 2.0f;
@@ -52,26 +52,12 @@ bool updateStep(float legPhase){
     
    if(IKcalculation(x, z, y) == false){
     Serial.println("IK Error, O2 Limit reached, or D is too long.");
-    if(phase == 1.0f) Serial.println("Phase: Swing");
-    if(phase == 2.0f) Serial.println("Phase: Stance");
-    Serial.print("X: ");
-    Serial.print(x);
-    Serial.print("   Z: ");
-    Serial.print(z);
-    Serial.print("   Y: ");
-    Serial.println(y);
+    debugOutput(phase, x, z, y);
     return false;
    }
    
    else{
-    if(phase == 1.0f) Serial.println("Phase: Swing");
-    if(phase == 2.0f) Serial.println("Phase: Stance");
-    Serial.print("X: ");
-    Serial.print(x);
-    Serial.print("   Z: ");
-    Serial.print(z);
-    Serial.print("   Y: ");
-    Serial.println(y);
+    debugOutput(phase, x, z, y);
     return true;
    }
 

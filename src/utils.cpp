@@ -54,3 +54,13 @@ float sqrf(float a){
     return (a * a);
 }
 
+void debugOutput(uint8_t phase, float x, float z, float y){
+    if(phase == 1.0f) Serial.println("Phase: Swing");
+    if(phase == 2.0f) Serial.println("Phase: Stance");
+    Serial.print("X: ");
+    Serial.print(x);
+    Serial.print("   Z: ");
+    Serial.print(z);
+    Serial.print("   Y: ");
+    Serial.println(y);
+}
