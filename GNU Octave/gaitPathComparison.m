@@ -1,4 +1,4 @@
-clear; clc; close all;
+clear; clc;
 
 stepTime = 1000;
 swing_end_ms = 500;
