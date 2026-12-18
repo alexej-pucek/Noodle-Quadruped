@@ -98,7 +98,7 @@ void moveBackRight(float legPhase) {
     applyLegServos(
         6, 7, 8,
         129.0f - servos.servo1,
-        80.0f + servos.servo2,
+        85.0f - servos.servo2,
         100.0f + servos.servo3
     );
 }

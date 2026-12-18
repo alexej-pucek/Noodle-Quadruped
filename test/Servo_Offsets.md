@@ -14,9 +14,9 @@ Servo 3: Leg points outside at 0°.
 
 | Servo 1 | Servo 2 | Servo 3 |
 | :---: | :---: | :---: |
-| 39° | 80° | 100° |
+| 39° | 85° | 100° |
 | ↓ | ← | - |
-| 0° - 180° | 80° - 0° | 0° - 180° |
+| 0° - 180° | 85° - 0° | 0° - 180° |
 
 Servo 3: Leg points outside at 180°.
 
