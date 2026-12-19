@@ -24,10 +24,7 @@ ServoData servos{0.0f, 0.0f, 0.0f};
 
 bool IKcalculation(float x, float z, float y){
     
-    // Y Rotation Servo
-    /*float a{atan2f((y + d), (z + b))};
-    float h{sqrtf((y * y) + (z * z))};
-    float O3 = a;*/
+    //Y rotation code
 
     // X, Z Rotation Servo1
     float h = z;

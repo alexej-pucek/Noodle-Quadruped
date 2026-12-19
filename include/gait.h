@@ -8,10 +8,6 @@ extern float P0z; // Step P0 Swing Z-axis
 extern float P1z; // Step P1 Swing Z-axis
 extern float P2z; // Step P2 Swing Z-axis
 extern float P3z; // Step P3 Swing Z-axis
-extern float SwX;
-extern float StX;
-extern float SwZ;
-extern float StZ;
 extern float SwY;
 extern float StY;
 

@@ -9,9 +9,6 @@
 
 extern Adafruit_PWMServoDriver pwm;
 
-extern bool swing;
-extern bool stance;
-
 void setServoAngle(uint8_t channel, int angle);
 float radToDeg(float rad);
 float degToRad(float deg);

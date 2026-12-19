@@ -19,10 +19,6 @@ float P0z{160.0f}; // Step P0 Swing Z-axis
 float P1z{93.33f}; // Step P1 Swing Z-axis
 float P2z{93.33f}; // Step P2 Swing Z-axis
 float P3z{160.0f}; // Step P3 Swing Z-axis
-float SwX{};
-float StX{};
-float SwZ{};
-float StZ{};
 float SwY{0.0f};
 float StY{0.0f};
 
