@@ -39,3 +39,14 @@ void menuWrite(){
     Serial.print(" | ");
     }
 }
+
+void readSerialtoBuffer(){
+    if (Serial.available() > 0){
+        std::string name = Serial.read();
+        if (name == '\r') return;
+        if (name == '\n')
+
+
+    }
+
+}
