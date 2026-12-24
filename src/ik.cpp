@@ -54,6 +54,3 @@ bool IKcalculation(float x, float z, float y){
     return true;
 
 }
-
-
-

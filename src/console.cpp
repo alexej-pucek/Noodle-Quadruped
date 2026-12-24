@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <array>
 #include <string>
 #include <Arduino.h>
@@ -17,14 +18,14 @@ struct PosNum {
 };
 
 PosNum bezierPos[8] = {
-    {"P0x ", &P0x },
-    {"P1x ", &P1x },
-    {"P2x ", &P2x },
-    {"P3x ", &P3x },
-    {"P0z ", &P0z },
-    {"P1z ", &P1z },
-    {"P2z ", &P2z },
-    {"P3z ", &P3z },
+    {"P0x", &P0x },
+    {"P1x", &P1x },
+    {"P2x", &P2x },
+    {"P3x", &P3x },
+    {"P0z", &P0z },
+    {"P1z", &P1z },
+    {"P2z", &P2z },
+    {"P3z", &P3z },
 };
 
 void menuWrite(){
@@ -40,13 +41,83 @@ void menuWrite(){
     }
 }
 
-void readSerialtoBuffer(){
-    if (Serial.available() > 0){
-        std::string name = Serial.read();
-        if (name == '\r') return;
-        if (name == '\n')
+bool readSerialtoBuffer(std::string& outLine){
+    static std::string line;
+    while (Serial.available() > 0){
+        char c = Serial.read();
+        if (c == '\r') continue;
+        if (c == '\n'){
+            outLine = line;
+            line.clear();
+            return true;
+        }
+        line += c;
+    }
+    
+    return false;
+}
 
+void trim(std::string& input){
+    size_t start = input.find_first_not_of(" \t");
+    if (start == std::string::npos){
+        input.clear();
+        return;
+    }
+    size_t end = input.find_last_not_of(" \t");
+    input.erase(end +1);
+    input.erase(0, start);
+}
 
+void applyAssignment(std::string part){
+    trim(part);
+    if(part.empty() == true) return;
+    size_t eq = part.find("=");
+    if(eq == std::string::npos){
+        Serial.println(ANSI_BOLD_RED " Error: applyAssignment() has failed." ANSI_RESET);
+        return;
     }
 
+    std::string key{part.substr(0, eq)};
+    std::string value{part.substr(eq + 1)};
+    trim(value);
+    trim(key);
+    
+    char* end = nullptr;
+    float val = std::strtof(value.c_str(), &end);
+    if(end == value.c_str() || *end != '\0' || !std::isfinite(val)){
+        Serial.println(ANSI_BOLD_RED "Error: applyAssignment has failed. (Conversion from string to float.)" ANSI_RESET);
+        return;
+    }
+    bool found = false;
+    for (auto& item : bezierPos) {
+        if (item.name == key) {
+        if (item.position != nullptr) {
+            *item.position = val;
+            found = true;
+        }
+        break;
+        }
+    }
+    if (!found) {
+    Serial.println(ANSI_BOLD_RED "Unknown key." ANSI_RESET);
+    }
+}
+
+void parseLine(const std::string& line){
+    size_t start = 0;
+    while(true){
+        size_t comma = line.find(',', start);
+        if( comma == std::string::npos ){
+            applyAssignment(line.substr(start));
+            break;
+        }
+        else {
+            applyAssignment(line.substr(start, comma - start));
+            start = comma + 1;
+        }
+        
+    }
+    
+    menuWrite();
+    Serial.println();
 }

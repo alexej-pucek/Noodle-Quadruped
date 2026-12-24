@@ -8,6 +8,7 @@
 #include "lidar.h"
 #include "gait.h"
 #include "colors.h"
+#include "console.h"
 
 unsigned long stepTime{1000}; //step length in milliseconds
 float t{stepLength(stepTime)};
@@ -70,12 +71,17 @@ void loop() {
 	
 	t = stepLength(stepTime);
 	float diagA = phaseOffset(t, 0.0f); // Front Right + Back Left
-  	float diagB = phaseOffset(t, 0.5f); // Front Left + Back Right
+  float diagB = phaseOffset(t, 0.5f); // Front Left + Back Right
 
-  	moveFrontRight(diagA);
-  	moveBackLeft(diagA);
+  moveFrontRight(diagA);
+  moveBackLeft(diagA);
 
-  	moveFrontLeft(diagB);
-  	moveBackRight(diagB);
+  moveFrontLeft(diagB);
+  moveBackRight(diagB);
+
+  std::string line;
+  if(readSerialtoBuffer(line)){
+    parseLine(line);
+  }
 
 }
