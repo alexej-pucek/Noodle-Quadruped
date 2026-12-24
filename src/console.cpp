@@ -13,6 +13,15 @@
 #include "colors.h"
 #include "console.h"
 
+bool menuMode = false;
+
+void setMenuMode(bool enabled) {
+    menuMode = enabled;
+    if (menuMode) {
+        menuWrite();
+        Serial.println();
+    }
+}
 
 PosNum bezierPos[8] = {
     {"P0x", &P0x },
