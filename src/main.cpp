@@ -66,22 +66,27 @@ void setup() {
 }
 
 void loop() {
-	
-	lidarloop();
-	
-	t = stepLength(stepTime);
-	float diagA = phaseOffset(t, 0.0f); // Front Right + Back Left
-  float diagB = phaseOffset(t, 0.5f); // Front Left + Back Right
+    std::string line;
+    if (readSerialtoBuffer(line)) {
+        if (line == "m" || line == "menu") {
+            setMenuMode(true);
+        } else if (line == "exit" || line == "run") {
+            setMenuMode(false);
+        } else {
+            parseLine(line);
+        }
+    }
 
-  moveFrontRight(diagA);
-  moveBackLeft(diagA);
+    if (menuMode) return;
 
-  moveFrontLeft(diagB);
-  moveBackRight(diagB);
+    lidarloop();
 
-  std::string line;
-  if(readSerialtoBuffer(line)){
-    parseLine(line);
-  }
+    t = stepLength(stepTime);
+    float diagA = phaseOffset(t, 0.0f);
+    float diagB = phaseOffset(t, 0.5f);
 
+    moveFrontRight(diagA);
+    moveBackLeft(diagA);
+    moveFrontLeft(diagB);
+    moveBackRight(diagB);
 }

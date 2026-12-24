@@ -2,6 +2,8 @@
 
 #include <string>
 
+extern bool menuMode;
+void setMenuMode(bool enabled);
 struct PosNum {
     std::string name;
     float* position;

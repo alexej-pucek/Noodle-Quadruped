@@ -11,11 +11,8 @@
 #include "lidar.h"
 #include "gait.h"
 #include "colors.h"
+#include "console.h"
 
-struct PosNum {
-    std::string name;
-    float* position;
-};
 
 PosNum bezierPos[8] = {
     {"P0x", &P0x },
