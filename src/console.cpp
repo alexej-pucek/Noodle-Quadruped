@@ -53,13 +53,23 @@ bool readSerialtoBuffer(std::string& outLine){
         char c = Serial.read();
         if (c == '\r') continue;
         if (c == '\n'){
+            if (menuMode) Serial.println();
             outLine = line;
             line.clear();
             return true;
         }
+        if (menuMode) {
+            if (c == '\b' || c == 127) {
+                if (!line.empty()) {
+                    line.pop_back();
+                    Serial.print("\b \b");
+                }
+                continue;
+            }
+            Serial.print(c);
+        }
         line += c;
     }
-    
     return false;
 }
 
