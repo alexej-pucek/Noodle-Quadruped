@@ -10,7 +10,7 @@
 #include "colors.h"
 #include "console.h"
 
-unsigned long stepTime{1000}; //step length in milliseconds
+unsigned long stepTime{500}; //step length in milliseconds
 float t{stepLength(stepTime)};
 float P0x{-40.0f}; // Step P0 Swing, Stance X-axis 50.0f
 float P1x{-70.0f}; // Step P1 Swing X-axis 80.0f
