@@ -106,10 +106,23 @@ Instead of relying on off-the-shelf quadruped kits or black-box motion libraries
 <img src="gallery/Sn%C3%ADmka%20obrazovky%202026-12-31%20090925.png" alt="Serial Tuning Console" width="900" /><br>
 <sub>Live ANSI tuning console modifying P0x–P3z & stepTime</sub>
 
-**Nonstop Gait Monitor Output (cropped preview)**
-
-<img src="gallery/Sn%C3%ADmka%20obrazovky%202026-12-31%20090945.png" alt="Monitor Output" width="420" height="260" style="object-fit: cover; object-position: top;" /><br>
-<sub>Continuous gait output (cropped vertically so it does not stretch the layout)</sub>
+<table>
+  <tr>
+    <td width="45%" valign="top">
+      <img src="gallery/Sn%C3%ADmka%20obrazovky%202026-12-31%20090945.png" alt="Nonstop Gait Monitor Output" width="380" />
+    </td>
+    <td width="55%" valign="middle">
+      <h3>Nonstop Gait Monitor Output</h3>
+      <p>Continuous UART telemetry printed when console menu mode is off (<code>!menuMode</code>), showing the active leg channel, phase (<code>Swing</code> vs <code>Stance</code>), and solved Cartesian foot coordinates (<code>X</code>, <code>Z</code>, <code>Y</code>).</p>
+      <ul>
+        <li><b>Swing phase:</b> follows the cubic Bezier curve from <code>(P0x, P0z)</code> through <code>P1</code> and <code>P2</code> to <code>(P3x, P3z)</code>.</li>
+        <li><b>Stance phase:</b> linearly interpolates back from <code>P3x</code> to <code>P0x</code> at ground height <code>P0z</code>.</li>
+        <li><b>Silent tuning:</b> entering <code>m</code> or <code>menu</code> suppresses this log spam so edits stay readable while the servos keep stepping.</li>
+        <li><b>Safety hold:</b> changing a parameter or exiting with <code>exit</code>/<code>run</code> arms a 1-second pause before the next gait tick.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 | CAD View 1 | CAD View 2 |
 | :---: | :---: |
