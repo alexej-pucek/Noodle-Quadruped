@@ -100,9 +100,16 @@ Instead of relying on off-the-shelf quadruped kits or black-box motion libraries
 | <img src="gallery/IMG_1773.png" alt="Assembly Angle 3" width="420" /><br><sub>Rear / side clearance check</sub> | <img src="gallery/photo1.png" alt="Hero Profile" width="420" /><br><sub>Full 12-DOF stance profile</sub> |
 
 ### Serial Console & CAD Captures
-| Serial Tuning Console (`m`) | Nonstop Gait Monitor Output |
-| :---: | :---: |
-| <img src="gallery/Sn%C3%ADmka%20obrazovky%202026-12-31%20090925.png" alt="Serial Tuning Console" width="420" /><br><sub>Live ANSI tuning console modifying P0x–P3z & stepTime</sub> | <img src="gallery/Sn%C3%ADmka%20obrazovky%202026-12-31%20090945.png" alt="Monitor Output" width="420" /><br><sub>Continuous gait output</sub> |
+
+**Serial Tuning Console (`m`)**
+
+<img src="gallery/Sn%C3%ADmka%20obrazovky%202026-12-31%20090925.png" alt="Serial Tuning Console" width="900" /><br>
+<sub>Live ANSI tuning console modifying P0x–P3z & stepTime</sub>
+
+**Nonstop Gait Monitor Output (cropped preview)**
+
+<img src="gallery/Sn%C3%ADmka%20obrazovky%202026-12-31%20090945.png" alt="Monitor Output" width="420" height="260" style="object-fit: cover; object-position: top;" /><br>
+<sub>Continuous gait output (cropped vertically so it does not stretch the layout)</sub>
 
 | CAD View 1 | CAD View 2 |
 | :---: | :---: |
