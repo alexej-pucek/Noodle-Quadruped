@@ -141,3 +141,147 @@ flowchart TB
     IK -->|"Wire (GPIO 4/5)"| PCA --> SRV
     LDS -->|"UART RX (GPIO 17)"| LID
     LID -->|"PWM MOT_EN (GPIO 15)"| LDS
+```
+
+### Gait Phase Cycle
+Each leg runs on a normalized phase $t \in [0.0, 1.0)$:
+- **`0.0 → 0.5` (Swing Phase):** Foot lifts and follows a cubic **Bézier curve** from `(P0x, P0z)` through `(P1x, P1z)` and `(P2x, P2z)` to `(P3x, P3z)`.
+- **`0.5 → 1.0` (Stance Phase):** Foot maintains ground height `P0z` and drives backward linearly from `P3x` to `P0x` to propel the chassis forward.
+- Diagonal pairs (`Front Right + Back Left` and `Front Left + Back Right`) run `0.5` phase apart for a continuous trot.
+
+---
+
+## Hardware & Bill of Materials
+
+| Subsystem | Component | Specification / Notes |
+| :--- | :--- | :--- |
+| Low-Level MCU | Waveshare ESP32-H2 Zero | I2C `SDA=GPIO 4`, `SCL=GPIO 5`, USB Serial `115200` baud |
+| Servo Driver | PCA9685 (16-Ch 12-bit PWM) | Address `0x40`, `27 MHz` osc, `50 Hz`, `SERVOMIN=110`, `SERVOMAX=510` |
+| Actuators | 12x High-Torque 270° Servos | `12 kg·cm` class, channels `0–11` (3 per leg) |
+| 2D LiDAR | Xiaomi LDS02RR (salvaged) | `RX=GPIO 17`, `TX_DUMMY=GPIO 16`, `MOT_EN=GPIO 15` (1 kHz PWM) |
+| Onboard Computer | Intel NUC DN2820FYK | Ubuntu 24.04 LTS + ROS 2 Jazzy |
+| Power Regulation | Dual-Battery + HW-920 30A Buck | Dedicated high-current servo/MCU rail, isolated NUC rail (bench PSU for testing) |
+| Chassis & Legs | 3D-Printed Parts | Designed in Fusion 360, parallelogram linkages |
+
+### Servo Channel Mapping
+| Leg | Hip / Upper (`ch1`) | Knee / Lower (`ch2`) | Abduction (`ch3`) |
+| :--- | :---: | :---: | :---: |
+| Front Right | `0` (`160° - θ1`) | `1` (`150° - θ2`) | `2` (`90° + θ3`) |
+| Front Left | `3` (`θ1`) | `4` (`θ2`) | `5` (`80° + θ3`) |
+| Back Right | `6` (`129° - θ1`) | `7` (`85° - θ2`) | `8` (`100° + θ3`) |
+| Back Left | `9` (`15° + θ1`) | `10` (`30° + θ2`) | `11` (`70° + θ3`) |
+
+---
+
+## Kinematics & Gait Engine
+
+All mechanical dimensions and safety bounds are defined directly in `src/ik.cpp`:
+
+| Parameter | Value | Description |
+| :--- | :---: | :--- |
+| `L2` | `100.0 mm` | Upper leg link length |
+| `L3` | `130.0 mm` | Lower leg link length |
+| `L4`, `L5`, `L6`, `L7`, `L8` | `30.0`, `30.0`, `27.1`, `40.0`, `14.3 mm` | Parallelogram bell-crank & pushrod geometry |
+| `Sx`, `Sz` | `22.0 mm`, `20.3 mm` | Servo 2 pivot offset |
+| `D_limit` | `170.0 mm` | Maximum hip-to-foot extension before aborting IK |
+| `O2_limit` | `70.0°` | Maximum safe knee servo angle before aborting IK |
+
+Default Bézier gait parameters in `src/main.cpp`:
+```cpp
+unsigned long stepTime = 500; // Full step cycle duration (ms)
+float P0x = -40.0f, P1x = -70.0f, P2x = 80.0f, P3x = 50.0f;
+float P0z = 160.0f, P1z = 93.33f, P2z = 93.33f, P3z = 160.0f;
+```
+
+---
+
+## Live Serial Tuning Console
+
+Connect at **`115200` baud** (with line endings enabled) to tune Noodle's gait in real time without reflashing:
+
+| Command | Action |
+| :--- | :--- |
+| `m` or `menu` | Enter console mode: silences gait debug spam while keeping motion running, displays all current parameters |
+| `P0x=-35, P1z=100` | Update one or more Bézier control points live (comma-separated) |
+| `stepTime=700` | Change full gait cycle duration in milliseconds |
+| `exit` or `run` | Exit console mode, pause gait for 1 second (`holdUntil`), then resume verbose logging |
+
+---
+
+## Repository Structure
+
+```text
+Noodle-Quadruped/
+├── include/
+│   ├── colors.h        # ANSI escape codes for colorized serial output
+│   ├── console.h       # Menu state, holdUntil timer & parameter table declarations
+│   ├── gait.h          # Shared Bézier/stepTime externs & leg movement API
+│   ├── ik.h            # ServoData struct & IKcalculation() declaration
+│   ├── lidar.h         # LDS02RR setup & loop declarations
+│   └── utils.h         # PCA9685 PWM constants, math helpers & debug output
+├── src/
+│   ├── main.cpp        # Hardware init, neutral stand pose, main control loop
+│   ├── console.cpp     # Non-blocking serial buffer, parser & 1s hold logic
+│   ├── gait.cpp        # Cubic Bézier swing, linear stance & leg channel offsets
+│   ├── ik.cpp          # Geometric inverse kinematics with range & NaN checks
+│   ├── lidar.cpp       # Xiaomi LDS02RR UART packet parser & motor PWM driver
+│   └── utils.cpp       # Trig utilities, clamp/arccosf & PCA9685 write helper
+├── gallery/            # Photos, GIFs, CAD renders & serial screenshots
+├── LICENSE             # MIT License
+└── README.md
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- **VS Code** + **PlatformIO** extension (for ESP32-H2 firmware)
+- **Adafruit PWM Servo Driver Library**
+- **Ubuntu 24.04 + ROS 2 Jazzy** on the onboard Intel NUC (for LiDAR/SLAM)
+
+### Build & Flash Firmware
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/alexej-pucek/Noodle-Quadruped.git
+   cd Noodle-Quadruped
+   ```
+2. Open the folder in **VS Code with PlatformIO**.
+3. Double-check `Wire.begin(4, 5)` and your per-leg servo offsets in `src/main.cpp` and `src/gait.cpp` **before** connecting servo power.
+4. Build and upload to your **ESP32-H2 Zero**, then open the Serial Monitor at **`115200` baud**.
+5. Place Noodle on a bench stand for first power-up, verify neutral stance, and type `m` to start tuning.
+
+---
+
+## Known Limitations (Active WIP)
+
+- **Yaw / Abduction (`servo3`):** Y-axis rotation math is stubbed (`servos.servo3 = 0.0f`) in `src/ik.cpp`.
+- **270° Servo Mapping:** `setServoAngle()` in `src/utils.cpp` currently constrains angles to `0–180` as an `int`.
+- **LiDAR Serial Contention:** `lidarsetup()` is commented out in `src/main.cpp` because `lidarloop()` also reads `Serial` for `START`/`STOP`/`SPEED` commands; these will be separated before enabling both concurrently.
+
+---
+
+## Roadmap
+
+- [x] Custom 3D-printed chassis & parallelogram linkage legs
+- [x] Geometric 2-DOF sagittal IK solver with `D_limit` & `O2_limit` guards
+- [x] Cubic Bézier trot gait engine with diagonal phasing
+- [x] Live ANSI serial tuning console with silent mode & 1-second safety hold
+- [x] Reverse-engineered Xiaomi LDS02RR 2D LiDAR parser & RViz2 visualization
+- [ ] Full 3-DOF IK (enable `servo3` abduction/yaw rotation)
+- [ ] Upgrade `setServoAngle()` to floating-point 270° mapping
+- [ ] Separate serial protocol for ESP32 ↔ Intel NUC (`START`/`STOP`/telemetry)
+- [ ] IMU-based pitch/roll stabilization loop
+- [ ] Full SLAM & Nav2 autonomous navigation stack on ROS 2 Jazzy
+
+---
+
+<div align="center">
+
+## License
+
+Distributed under the **MIT License** — see [`LICENSE`](LICENSE) for details.
+
+**Built from scratch by [Alexej Puček](https://github.com/alexej-pucek)** · If you find this project interesting, consider leaving a star.
+
+</div>
