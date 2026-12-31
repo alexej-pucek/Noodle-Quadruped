@@ -41,15 +41,20 @@ PosNum bezierPos[9] = {
 
 void menuWrite(){
     for (auto& item : bezierPos){
-    Serial.print(ANSI_BOLD_CYAN);
-    Serial.print(item.name.c_str());
-    Serial.print(ANSI_RESET);
-    Serial.print(": ");
-    Serial.print(ANSI_BOLD_GREEN);
-    Serial.print(*item.position);
-    Serial.print(ANSI_RESET);
-    Serial.print(" | ");
+        Serial.print(ANSI_BOLD_CYAN);
+        Serial.print(item.name.c_str());
+        Serial.print(ANSI_RESET);
+        Serial.print(": ");
+        Serial.print(ANSI_BOLD_GREEN);
+        Serial.print(*item.position);
+        Serial.print(ANSI_RESET);
+        Serial.print(" | ");
     }
+    
+    Serial.print(ANSI_BOLD_CYAN "stepTime" ANSI_RESET ": ");
+    Serial.print(ANSI_BOLD_GREEN);
+    Serial.print(stepTime);
+    Serial.println(ANSI_RESET);
 }
 
 bool readSerialtoBuffer(std::string& outLine){
