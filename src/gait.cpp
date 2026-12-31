@@ -5,6 +5,7 @@
 #include "utils.h"
 #include "gait.h"
 #include "colors.h"
+#include "console.h"
 
 
 float stepLength(unsigned long stepTime){
@@ -52,15 +53,16 @@ bool updateStep(float legPhase){
     }
     
    if(IKcalculation(x, z, y) == false){
-    Serial.println(ANSI_RED "IK Error, O2 Limit reached, or D is too long." ANSI_RESET);
-    debugOutput(phase, x, z, y);
-    return false;
-   }
+        if(!menuMode) {Serial.println(ANSI_RED "IK Error, O2 Limit reached, or D is too long." ANSI_RESET);
+        debugOutput(phase, x, z, y);
+        }
+        return false;
+    }
    
-   else{
+   if (!menuMode){
     debugOutput(phase, x, z, y);
-    return true;
    }
+   return true;
 
 }
 
@@ -71,7 +73,7 @@ void applyLegServos(uint8_t ch1, uint8_t ch2, uint8_t ch3, float a1, float a2, f
 }
 
 void moveFrontRight(float legPhase) {
-    Serial.println(ANSI_GREEN "Front Right Leg: " ANSI_RESET);
+    if (!menuMode) Serial.println(ANSI_GREEN "Front Right Leg: " ANSI_RESET);
     if (!updateStep(legPhase)) return;
     applyLegServos(
         0, 1, 2,
@@ -82,7 +84,7 @@ void moveFrontRight(float legPhase) {
 }
 
 void moveFrontLeft(float legPhase) {
-    Serial.println(ANSI_GREEN "Front Left Leg: " ANSI_RESET);
+    if (!menuMode) Serial.println(ANSI_GREEN "Front Left Leg: " ANSI_RESET);
     if (!updateStep(legPhase)) return;
     applyLegServos(
         3, 4, 5,
@@ -93,7 +95,7 @@ void moveFrontLeft(float legPhase) {
 }
 
 void moveBackRight(float legPhase) {
-    Serial.println(ANSI_GREEN "Back Right Leg: " ANSI_RESET);
+    if (!menuMode) Serial.println(ANSI_GREEN "Back Right Leg: " ANSI_RESET);
     if (!updateStep(legPhase)) return;
     applyLegServos(
         6, 7, 8,
@@ -104,7 +106,7 @@ void moveBackRight(float legPhase) {
 }
 
 void moveBackLeft(float legPhase) {
-    Serial.println(ANSI_GREEN "Back Left Leg: " ANSI_RESET);
+    if (!menuMode) Serial.println(ANSI_GREEN "Back Left Leg: " ANSI_RESET);
     if (!updateStep(legPhase)) return;
     applyLegServos(
         9, 10, 11,
