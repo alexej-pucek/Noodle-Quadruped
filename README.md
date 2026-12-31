@@ -91,16 +91,16 @@ Instead of relying on off-the-shelf quadruped kits or black-box motion libraries
 ### Walking & Bench Tests
 | Front / Profile View | Trot Gait Demo (GIF) |
 | :---: | :---: |
-| ![Side View](gallery/side-view.png)<br><sub>*Full chassis & leg assembly*</sub> | ![Trot Demo](gallery/trot-demo.gif)<br><sub>*Live Bézier trot cycle on bench*</sub> |
+| ![Side View](gallery/side-view.png)<br><sub>*Full chassis & leg assembly*</sub> | ![Trot Demo](gallery/IMG_1775-ezgif.com-video-to-gif-converter.gif)<br><sub>*Live Bézier trot cycle on bench*</sub> |
 
 ### Software, CAD & Perception
-| Serial Tuning Console (`m`) | RViz2 LiDAR Scan |
+| Serial Tuning Console (`m`) | Gait Output |
 | :---: | :---: |
-| ![Serial Console](gallery/console-ui.png)<br><sub>*Live ANSI tuning console modifying `P0x–P3z` & `stepTime`*</sub> | ![RViz2 Scan](gallery/rviz2-scan.png)<br><sub>*Live 360° room scan from salvaged LDS02RR*</sub> |
+| ![Serial Console](gallery/Snímka obrazovky 2026-12-31 090925.png)<br><sub>*Live ANSI tuning console modifying `P0x–P3z` & `stepTime`*</sub> | ![Monitor Output](gallery/Snímka obrazovky 2026-12-31 090945.png)<br><sub>*Nonstop gait output*</sub> |
 
 | Fusion 360 Leg Linkage | Wiring & Power Distribution |
 | :---: | :---: |
-| ![CAD Linkage](gallery/cad-linkage.png)<br><sub>*Parallelogram leg mechanism & servo mounts*</sub> | ![Wiring](gallery/wiring.png)<br><sub>*ESP32-H2, PCA9685, 30A step-down & LiDAR harness*</sub> |
+| ![CAD Linkage](gallery/Snímka obrazovky 2026-12-31 091229.png)<br><sub>*Parallelogram leg mechanism & servo mounts*</sub> | ![Wiring](gallery/IMG_1770.png)<br><sub>*ESP32-H2, PCA9685, AC Wall adapter (for now) & LiDAR harness*</sub> |
 
 ---
 
