@@ -77,9 +77,8 @@ void loop() {
         }
     }
 
-    if (menuMode) return;
-
     lidarloop();
+    if (millis() < holdUntil) return;
 
     t = stepLength(stepTime);
     float diagA = phaseOffset(t, 0.0f);
