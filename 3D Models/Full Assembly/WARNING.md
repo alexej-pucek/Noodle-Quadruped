@@ -1,1 +1,1 @@
-
+**Warning:** This STEP assembly file is very large. Opening it in a slicer on lower-spec PCs may cause the software to lag or freeze. If you experience issues, please use the dedicated individual part files instead.
